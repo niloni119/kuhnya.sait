@@ -1,0 +1,355 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    min-height: 100vh;
+}
+
+/* ===== ВЕРХНЯЯ ПАНЕЛЬ ===== */
+.top-bar {
+    background: #1e2a3a;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.auth-btn {
+    background: none;
+    border: 1px solid #ff6b6b;
+    color: #ff6b6b;
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.auth-btn:hover {
+    background: #ff6b6b;
+    color: white;
+}
+
+/* ===== ОСНОВНАЯ ОБЛАСТЬ ===== */
+.main-container {
+    margin-top: 80px;
+    padding: 20px 40px;
+    width: 100%;
+}
+
+/* ===== ПОИСК С ВЫПАДАЮЩИМ ОКНОМ ===== */
+.search-section {
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    position: relative;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 50px;
+    outline: none;
+    transition: all 0.3s;
+    background: white;
+}
+
+#searchInput:focus {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 10px rgba(255,107,107,0.3);
+}
+
+/* Серое выпадающее окошко */
+.search-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #f5f5f5;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-height: 350px;
+    overflow-y: auto;
+    z-index: 1000;
+    margin-top: 5px;
+    display: none;
+}
+
+.search-dropdown.show {
+    display: block;
+}
+
+.search-item {
+    padding: 14px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #e0e0e0;
+    transition: background 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-item:last-child {
+    border-bottom: none;
+}
+
+.search-item:hover {
+    background: #e8e8e8;
+}
+
+.search-name {
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+}
+
+.search-category {
+    font-size: 12px;
+    color: #ff6b6b;
+    background: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.no-results {
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+}
+
+/* ===== КАТЕГОРИИ СПРАВА ===== */
+.content-wrapper {
+    display: flex;
+    gap: 30px;
+}
+
+.categories-sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.categories-sidebar h3 {
+    color: #1e2a3a;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.categories-sidebar .category {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px 0;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+    color: #333;
+}
+
+.categories-sidebar .category:hover {
+    background: #f0f0f0;
+}
+
+.categories-sidebar .category.active {
+    background: #ff6b6b;
+    color: white;
+}
+
+/* ===== ОБЛАСТЬ С КАРТОЧКАМИ ===== */
+.cards-area {
+    flex: 1;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Карточки блюд */
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    font-size: 20px;
+    color: #1e2a3a;
+    margin-bottom: 10px;
+}
+
+.ingredients {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.4;
+}
+
+.no-img {
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    height: 180px;
+}
+
+/* ===== МОДАЛЬНЫЕ ОКНА ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 30px;
+    max-width: 500px;
+    width: 90%;
+    padding: 30px;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.small-modal {
+    max-width: 400px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #888;
+}
+
+.close:hover {
+    color: #ff6b6b;
+}
+
+.modal h2 {
+    color: #1e2a3a;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.modal h3 {
+    color: #ff6b6b;
+    margin: 15px 0 10px 0;
+}
+
+.modal p {
+    line-height: 1.6;
+    color: #333;
+    white-space: pre-line;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    font-size: 16px;
+}
+
+.modal-btn {
+    width: 100%;
+    padding: 12px;
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.modal-btn:hover {
+    background: #ff4757;
+}
+
+/* ===== АДАПТИВ ДЛЯ ТЕЛЕФОНОВ ===== */
+@media (max-width: 768px) {
+    .top-bar {
+        padding: 10px 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .main-container {
+        margin-top: 100px;
+        padding: 15px;
+    }
+    
+    .content-wrapper {
+        flex-direction: column;
+    }
+    
+    .categories-sidebar {
+        width: 100%;
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .categories-sidebar .category {
+        width: auto;
+        padding: 8px 15px;
+    }
+}

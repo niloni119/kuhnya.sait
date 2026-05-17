@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Рецепт - Вкусный гид</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .recipe-page {
+            margin-left: 0;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            background: #1e2a3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+        }
+        .recipe-image {
+            width: 100%;
+            height: 400px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+        }
+        .ingredients-list, .steps-list {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .ingredients-list h2, .steps-list h2 {
+            color: #1e2a3a;
+            margin-bottom: 20px;
+        }
+        .ingredients-list ul, .steps-list ol {
+            margin-left: 25px;
+            line-height: 1.8;
+        }
+        .share-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+        .favorite-btn {
+            background: #1e2a3a;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="recipe-page">
+        <a href="index.html" class="back-btn">← Назад к рецептам</a>
+        
+        <div id="recipeContainer">
+            <!-- сюда загрузится рецепт -->
+        </div>
+    </div>
+
+    <script src="js/recipes-data.js"></script>
+    <script>
+        // Получаем ID рецепта из адресной строки
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('cat');
+        const recipeId = parseInt(urlParams.get('id'));
+
+        // Загружаем рецепт
+        if (category && recipes[category] && recipes[category][recipeId]) {
+            const recipe = recipes[category][recipeId];
+            document.title = `${recipe.name} - Вкусный гид`;
+            
+            const container = document.getElementById('recipeContainer');
+            container.innerHTML = `
+                <div class="recipe-image">${recipe.img}</div>
+                <h1>${recipe.name}</h1>
+                
+                <div class="ingredients-list">
+                    <h2>📝 Ингредиенты</h2>
+                    <ul>
+                        ${recipe.ingredients.split(',').map(i => `<li>${i.trim()}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="steps-list">
+                    <h2>👩‍🍳 Пошаговое приготовление</h2>
+                    <ol>
+                        ${recipe.recipe.split(/\d+\./).filter(step => step.trim()).map(step => `<li>${step.trim()}</li>`).join('')}
+                    </ol>
+                </div>
+                
+                <div>
+                    <button class="share-btn" onclick="shareRecipe()">📤 Поделиться рецептом</button>
+                    <button class="favorite-btn" onclick="addToFavorites()">⭐ В избранное</button>
+                </div>
+            `;
+        } else {
+            document.getElementById('recipeContainer').innerHTML = '<h1>Рецепт не найден</h1><a href="index.html">Вернуться на главную</a>';
+        }
+
+        function shareRecipe() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url);
+            alert('Ссылка на рецепт скопирована!');
+        }
+
+        function addToFavorites() {
+            const user = localStorage.getItem('currentUser');
+            if (!user) {
+                alert('Войдите или зарегистрируйтесь, чтобы добавлять в избранное');
+                return;
+            }
+            
+            const favorites = JSON.parse(localStorage.getItem(`favorites_${user}`) || '[]');
+            const recipeKey = `${category}_${recipeId}`;
+            
+            if (!favorites.includes(recipeKey)) {
+                favorites.push(recipeKey);
+                localStorage.setItem(`favorites_${user}`, JSON.stringify(favorites));
+                alert('Рецепт добавлен в избранное!');
+            } else {
+                alert('Рецепт уже в избранном');
+            }
+        }
+    </script>
+</body>
+</html>
