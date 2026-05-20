@@ -14,7 +14,7 @@ body {
 .top-bar {
     background: #1e2a3a;
     color: white;
-    padding: 15px 40px;
+    padding: 5px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -352,4 +352,65 @@ body {
         width: auto;
         padding: 8px 15px;
     }
+}
+/* Логотип */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    height: 70px;
+    width: auto;
+    background: transparent;
+}
+
+/* Карточки с реальными картинками */
+.card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #e0e0e0;
+}
+
+.no-img {
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: #999;
+    height: 200px;
+}
+
+/* Убираем эмодзи из категорий */
+.categories-sidebar .category::before {
+    content: none;
+}
+
+/* Стили для картинок в рецепте */
+.recipe-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    background: #e0e0e0;
+}
+
+.step-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin: 15px 0;
+    background: #f0f0f0;
+}
+
+.step {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 20px;
 }

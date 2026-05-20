@@ -8,10 +8,13 @@
 <body>
 
     <div class="top-bar">
-        <div class="logo">🍽️ Вкусный гид</div>
+        <div class="logo">
+            <img src="images/logo.png" alt="Логотип" class="logo-img" onerror="this.style.display='none'">
+            <span>Вкусный гид</span>
+        </div>
         <div class="auth-buttons">
-            <button id="loginBtn" class="auth-btn">🚪 Вход</button>
-            <button id="registerBtn" class="auth-btn">📝 Регистрация</button>
+            <button id="loginBtn" class="auth-btn">Вход</button>
+            <button id="registerBtn" class="auth-btn">Регистрация</button>
             <button id="favoritesBtn" class="auth-btn">⭐ Избранное</button>
         </div>
     </div>
@@ -19,19 +22,34 @@
     <div class="main-container">
         
         <div class="search-section">
-            <input type="text" id="searchInput" placeholder="🔍 Поиск блюда... Например: паста, пицца, суп" autocomplete="off">
+            <input type="text" id="searchInput" placeholder="Поиск блюда... Например: паста, пицца, суп" autocomplete="off">
             <div id="searchDropdown" class="search-dropdown"></div>
         </div>
 
         <div class="content-wrapper">
             <div class="categories-sidebar">
-                <h3>📚 Категории</h3>
-                <button class="category active" data-cat="italian">🍝 Итальянская</button>
-                <button class="category" data-cat="asian">🥢 Азиатская</button>
-                <button class="category" data-cat="fried">🍗 Жареное</button>
-                <button class="category" data-cat="steamed">🥦 Пареное / ПП</button>
-                <button class="category" data-cat="soups">🥣 Супы</button>
-                <button class="category" data-cat="salads">🥗 Салаты</button>
+                <h3>Категории</h3>
+                <button class="category active" data-cat="italian">Итальянская</button>
+                <button class="category" data-cat="asian">Азиатская</button>
+                <button class="category" data-cat="fried">Жареное</button>
+                <button class="category" data-cat="steamed">Пареное</button>
+                <button class="category" data-cat="soups">Супы</button>
+                <button class="category" data-cat="salads">Салаты</button>
+                <button class="category" data-cat="desserts">Десерты</button>
+                <button class="category" data-cat="breakfast">Завтраки</button>
+                <button class="category" data-cat="baking">Выпечка</button>
+                <button class="category" data-cat="vegetarian">Вегетарианское</button>
+                <button class="category" data-cat="meat">Мясные блюда</button>
+                <button class="category" data-cat="fish">Рыбные блюда</button>
+                <button class="category" data-cat="sides">Гарниры</button>
+                <button class="category" data-cat="sauces">Соусы</button>
+                <button class="category" data-cat="drinks">Напитки</button>
+                <button class="category" data-cat="festive">Праздничные блюда</button>
+                <button class="category" data-cat="quick">Быстрые блюда</button>
+                <button class="category" data-cat="lent">В пост</button>
+                <button class="category" data-cat="kids">Детское меню</button>
+                <button class="category" data-cat="grill">Гриль</button>
+                <button class="category" data-cat="pizza">Пицца и паста</button>
             </div>
 
             <div class="cards-area">
@@ -47,7 +65,7 @@
             <input type="text" id="loginName" placeholder="Имя пользователя" class="modal-input">
             <input type="password" id="loginPassword" placeholder="Пароль" class="modal-input">
             <button id="doLogin" class="modal-btn">Войти</button>
-            <p style="margin-top: 15px;">Нет аккаунта? <a href="#" id="switchToRegister">Зарегистрируйтесь</a></p>
+            <p>Нет аккаунта? <a href="#" id="switchToRegister">Зарегистрируйтесь</a></p>
         </div>
     </div>
 
@@ -58,7 +76,7 @@
             <input type="text" id="regName" placeholder="Имя пользователя" class="modal-input">
             <input type="password" id="regPassword" placeholder="Пароль" class="modal-input">
             <button id="doRegister" class="modal-btn">Зарегистрироваться</button>
-            <p style="margin-top: 15px;">Уже есть аккаунт? <a href="#" id="switchToLogin">Войдите</a></p>
+            <p>Уже есть аккаунт? <a href="#" id="switchToLogin">Войдите</a></p>
         </div>
     </div>
 
